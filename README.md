@@ -65,3 +65,12 @@ To measure the real impact of leakage across model families, four classifiers (l
 ## Reproducibility
 1. Install dependencies: `pip install -r requirements.txt`
 2. Run `notebooks/cancer_tcr_audit_and_benchmark.ipynb` end-to-end to reproduce dataset curation, leakage checks, figures, and benchmark metrics.
+---
+
+## Limitations & Scope
+* **HLA-A2 skew:** Over 95% of curated cancer records are restricted to `HLA-A*02` alleles, limiting generalization across diverse MHC haplotypes.
+* **Sequence-only baselines:** The ML benchmark evaluates compositional and physicochemical features of `CDR3β` and epitope sequences alone (without `CDR3α` pairing or 3D structural modeling). Testing protein language models (e.g., ESM-2) or structure-aware architectures on this leakage-free split is a natural next step.
+
+## Data Sources
+* **VDJdb:** Shugay et al., *Nucleic Acids Research* (2018); Bagaev et al., *Nucleic Acids Research* (2020).
+* **McPAS-TCR:** Tickotsky et al., *Bioinformatics* (2017).
